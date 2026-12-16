@@ -12,7 +12,7 @@ Dans `index.html`, cherche `À MODIFIER`. Tout est regroupé à cet endroit :
 - `CHAINE` : adresse de la chaîne YouTube
 - `EMBED` : `true` lit les vidéos dans la page, `false` renvoie vers YouTube
 - `G` : les genres
-- `V` : les lives (identifiant YouTube, artiste, titre, genre, format, durée, date)
+- `V` : les lives (identifiant YouTube, artiste, titre, genre, format, durée, date, réseaux de l'artiste)
 - `D` : les prochaines dates (date, heure, affiche, style, genres, dernier jour, tarif, fiche officielle, remarque). Une date passée disparaît toute seule
 
 Un modèle de ligne est donné au-dessus de chaque liste. Tant qu'une liste est vide, le site affiche un message d'attente.
