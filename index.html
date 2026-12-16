@@ -97,14 +97,14 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-conte
 <style>
 .date{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:18px 0;border-top:2px solid var(--line)}
 .date time{font:400 36px/1 "Bowlby One",Impact,sans-serif}.date .rg{font-size:25px;white-space:nowrap}.date time small{display:block;font:600 14px/1.3 Figtree,sans-serif;margin-top:4px}
-.chip{display:inline-block;padding:6px 14px;font-size:15px;font-weight:800;text-decoration:none}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.chip{display:inline-block;padding:6px 14px;font-size:15px;font-weight:800;text-decoration:none}.fi{display:inline-block;padding:8px 0;font-size:15px;font-weight:600}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 #gnav .chip{min-height:44px;padding:10px 18px}
 @media(max-width:560px){.date{grid-template-columns:76px minmax(0,1fr)}.date .rg{font-size:20px}.chips{grid-column:2;justify-content:flex-start}}
 </style>
-<section data-view="agenda" hidden><div class="band w"><h1 style="margin-bottom:12px">Agenda</h1><p style="margin-bottom:30px">La programmation officielle est sur <a href="https://sub.vitry94.fr">sub.vitry94.fr</a>.</p><div class="dates" id="dates"></div></div></section>
+<section data-view="agenda" hidden><div class="band w"><h1 style="margin-bottom:12px">Agenda</h1><p style="margin-bottom:30px">Vérifie l'horaire avant de venir sur <a href="https://sub.vitry94.fr">sub.vitry94.fr</a>, le site officiel de la salle.</p><div class="dates" id="dates"></div></div></section>
 
 <section data-view="infos" hidden><div style="background:var(--soft)"><div class="band w"><h1>La salle</h1><p style="margin-top:14px;font-size:20px">Le Sub est la scène municipale de musiques actuelles de Vitry-sur-Seine. Ce site garde la trace des concerts qui s'y jouent.</p></div></div>
-<div class="band w about"><div><h2>Venir au Sub</h2><dl style="margin-top:20px"><dt>Adresse</dt><dd>2, place Saint-Just<br>94400 Vitry-sur-Seine</dd><dt>Bus</dt><dd>Ligne 183, arrêt Hôtel-de-Ville</dd><dt>Programme</dt><dd><a href="https://sub.vitry94.fr">sub.vitry94.fr</a></dd></dl></div>
+<div class="band w about"><div><h2>Venir au Sub</h2><dl style="margin-top:20px"><dt>Adresse</dt><dd>2, place Saint-Just<br>94400 Vitry-sur-Seine</dd><dt>Tram</dt><dd>T9, arrêt Hôtel de ville</dd><dt>RER</dt><dd>RER C, gare de Vitry-sur-Seine, puis bus 180 jusqu'à Hôtel de ville</dd><dt>Métro</dt><dd>Ligne 7, Villejuif – Louis Aragon, puis bus 180 jusqu'à Hôtel de ville</dd><dt>Vélib'</dt><dd>Station 44005, place Saint-Just</dd><dt>Programme</dt><dd><a href="https://sub.vitry94.fr">sub.vitry94.fr</a></dd></dl></div>
 <div><h2>Artistes filmés</h2><p style="margin-top:20px">Chaque live sera publié avec l'accord écrit de l'artiste. Pour corriger un crédit ou retirer une vidéo, contacte l'équipe du site.</p></div></div></section>
 </main>
 
@@ -129,19 +129,20 @@ const G=[ // slug, nom, fond, texte, description
 // Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
 const V=[
 ];
-// Prochaines dates : date, heure ("" si inconnue), affiche, style, genres du site séparés par un espace ("" si aucun), dernier jour si plusieurs dates
-const D=[
-["2027-01-08","","Afrobox","",""],
-["2027-01-09","","El K","Kompa, zouk, dancehall","kompa zouk dancehall"],
-["2027-01-16","","Walabok","Rap","hip-hop"],
-["2027-01-22","","DJ Lockxa","",""],
-["2027-02-05","","Melodie Urban","",""],
-["2027-02-06","","Soulofstrike – Axel Delapaix","Slam, rap","hip-hop"],
-["2027-02-12","","Culture Guinguette","Rock, metal, reggae, afro, afrobeat, dancehall, trap","afro reggae-dub dancehall","2027-02-14"],
-["2027-03-05","","Garcia85","Afro fusion, pop","afro"],
-["2027-03-06","","Esther Mabatto","Afro it-makossa","afro"],
-["2027-03-12","","Jaeyez","Rap","hip-hop"],
-["2027-03-20","","Daddy Lord C","Rap","hip-hop"],
+// Prochaines dates : date, heure, affiche, style, genres du site séparés par un espace, dernier jour si plusieurs, tarif, fiche officielle, remarque
+// Source : sub.vitry94.fr. Mettre "" quand une information manque.
+const F="https://sub.vitry94.fr/sub-event/",D=[
+["2027-01-08","20 h","Afrobox","Tremplin : afrobeat et R&B","afro","","Entrée libre",F+"afrobox-5/",""],
+["2027-01-09","20 h","El K","Kompa, zouk, dancehall","kompa zouk dancehall","","5 €",F+"el-k/",""],
+["2027-01-16","20 h","Walabok","Rap, trap","hip-hop","","5 €",F+"walabok/",""],
+["2027-01-22","20 h","DJ Lockxa","Afro, shatta, bouyon, hip-hop","afro hip-hop","","5 €",F+"dj-lockxa/",""],
+["2027-02-05","","Melodie Urban","Tremplin : open mic chant, rap et slam","hip-hop","","","","Date à confirmer"],
+["2027-02-06","20 h","Soulofstrike et Axel Delapaix","Slam, rap","hip-hop","","5 €",F+"soulofstrike-et-axel-delapaix/","Date à confirmer"],
+["2027-02-12","20 h","Culture Guinguette","Vendredi punk et rock, samedi afro-caribéen, dimanche R&B, rap et trap","afro reggae-dub dancehall hip-hop","2027-02-14","Entrée libre",F+"culture-guinguette/",""],
+["2027-03-05","20 h","Garcia85","Afro fusion","afro","","12 €",F+"garcia85/",""],
+["2027-03-06","20 h","Esther Mabatto","Afro fusion, makossa","afro","","12 €",F+"esther-mabatto/",""],
+["2027-03-12","20 h","Jaeyez","Rap","hip-hop","","12 €",F+"jaeyez/",""],
+["2027-03-20","20 h","Daddy Lord C","Rap, « Le retour du Dad »","hip-hop","","12 €",F+"daddy-lord-c-la-cliqua-le-retour-du-dad/",""],
 ];
 /* ====== FIN ====== */
 
@@ -166,7 +167,7 @@ const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}<b>${es
 const chip=s=>{const x=g(s);return `<a class="chip" href="#${s}" style="background:${x[2]};color:${x[3]}">${x[1]}</a>`};
 const t0=new Date();t0.setHours(0,0,0,0);
 const full={weekday:"long",day:"numeric",month:"long",year:"numeric"},up=D.filter(d=>day(d[5]||d[0])>=t0);
-const dates=l=>l.length?l.map(([a,hr,n,st,ge,z])=>`<div class="date"><time datetime="${a}">${z?`<span class="rg">${day(a).getDate()}–${day(z).getDate()}</span>`:day(a).getDate()}<small>${fmt(a,{month:"long"})}</small></time><div><h3>${esc(n)}</h3>${st?`<p><strong>${esc(st)}</strong></p>`:""}<p>${z?`Du ${fmt(a,{weekday:"long",day:"numeric"})} au ${fmt(z,full)}`:fmt(a,full)}${hr?", "+esc(hr):""}</p></div>${ge?`<div class="chips">${ge.split(" ").map(chip).join("")}</div>`:""}</div>`).join(""):"<p>Les prochaines dates seront annoncées ici.</p>";
+const dates=l=>l.length?l.map(([a,hr,n,st,ge,z,px,url,nb])=>`<div class="date"><time datetime="${a}">${z?`<span class="rg">${day(a).getDate()}–${day(z).getDate()}</span>`:day(a).getDate()}<small>${fmt(a,{month:"long"})}</small></time><div><h3>${esc(n)}</h3>${st?`<p><strong>${esc(st)}</strong></p>`:""}<p>${z?`Du ${fmt(a,{weekday:"long",day:"numeric"})} au ${fmt(z,full)}`:fmt(a,full)}${hr?(z?", à ":", ")+esc(hr):""}${px?", "+esc(px[0].toLowerCase()+px.slice(1)):""}</p>${nb?`<p><em>${esc(nb)}</em></p>`:""}${url?`<a class="fi" href="${esc(url)}">Voir la fiche<span class="vh"> de ${esc(n)} sur le site du Sub</span></a>`:""}</div>${ge?`<div class="chips">${ge.split(" ").map(chip).join("")}</div>`:""}</div>`).join(""):"<p>Les prochaines dates seront annoncées ici.</p>";
 
 // caisson
 $("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const R=367-i*32.5,r=R-25;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${R}" stroke="${P}" stroke-width="5"/><path id="p${i}" d="M400 ${400+r}a${r} ${r} 0 0 1 0 ${-2*r}a${r} ${r} 0 0 1 0 ${2*r}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="74" fill="${P}"/><text x="400" y="416" text-anchor="middle" fill="#fff" style="font:400 45px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
