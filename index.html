@@ -40,7 +40,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .hero h1{font-size:clamp(44px,6.4vw,84px)}.hero p{margin:18px 0 26px;font-size:19px;max-width:34ch}
 .sub{display:block;width:112%;margin:-2% -12% -9% 0}
 .ring{cursor:pointer;outline:none}.ring circle{fill:#fff;transition:fill .15s}.ring text{fill:#24061f}.ring:hover circle,.ring:focus-visible circle{fill:#24061f}.ring:hover text,.ring:focus-visible text{fill:#fff}
-.ring text{font:400 25px "Bowlby One",Impact,sans-serif}
+.ring text{font:400 22px "Bowlby One",Impact,sans-serif}
 .cone{transform-origin:400px 400px;animation:boum .55s .3s 3 ease-out}
 @keyframes boum{30%{transform:scale(1.03)}}
 @media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:8px}.sub{width:108%;margin:0 -4% -12%}.hero p{margin:12px 0 18px}}
@@ -62,10 +62,10 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(33.33%,min(100%,220px)),1fr))}
 .tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:330px;padding:26px max(20px,2vw);text-decoration:none;overflow:hidden}
 .tile svg{position:absolute;right:-30px;bottom:-34px;width:230px;transition:transform .25s}.tile:hover svg{transform:rotate(-5deg) scale(1.06)}
-@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:210px;padding:16px 14px;gap:6px}.tile h2{font-size:21px}.tile span{font-size:14px;line-height:1.35}.tile svg{width:112px;right:-14px;bottom:-16px}.tile:nth-child(4n+3){background:#c9aac3!important}.tile:nth-child(4n){background:#ead9e6!important}}
+@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:210px;padding:16px 14px;gap:6px}.tile h2{font-size:21px}.tile span{font-size:14px;line-height:1.35}.tile svg{width:112px;right:-14px;bottom:-16px}.tile:nth-child(4n+3){background:#c9aac3!important}.tile:nth-child(4n){background:#ead9e6!important}.tile:last-child:nth-child(odd){grid-column:1/-1;min-height:170px;background:#c9aac3!important}}
 .tile h2,.tile span{position:relative}.tile span{max-width:17ch;font-weight:600}
 </style>
-<section data-view="genres" hidden><div class="band w"><h1>Genres</h1><p style="margin-top:12px">Six familles de sons passées par la scène du Sub.</p></div><div class="tiles" id="tiles"></div></section>
+<section data-view="genres" hidden><div class="band w"><h1>Genres</h1><p style="margin-top:12px">Neuf styles à voir et à écouter au Sub.</p></div><div class="tiles" id="tiles"></div></section>
 
 <style>
 .ghead{position:relative;overflow:hidden}.ghead .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);align-items:end;gap:20px}
@@ -97,9 +97,9 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-conte
 <style>
 .date{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:18px 0;border-top:2px solid var(--line)}
 .date time{font:400 36px/1 "Bowlby One",Impact,sans-serif}.date .rg{font-size:25px;white-space:nowrap}.date time small{display:block;font:600 14px/1.3 Figtree,sans-serif;margin-top:4px}
-.chip{display:inline-block;padding:6px 14px;font-size:15px;font-weight:800;text-decoration:none}.date .chip{justify-self:start}
+.chip{display:inline-block;padding:6px 14px;font-size:15px;font-weight:800;text-decoration:none}.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 #gnav .chip{min-height:44px;padding:10px 18px}
-@media(max-width:560px){.date{grid-template-columns:76px minmax(0,1fr)}.date .rg{font-size:20px}.date .chip{grid-column:2}}
+@media(max-width:560px){.date{grid-template-columns:76px minmax(0,1fr)}.date .rg{font-size:20px}.chips{grid-column:2;justify-content:flex-start}}
 </style>
 <section data-view="agenda" hidden><div class="band w"><h1 style="margin-bottom:12px">Agenda</h1><p style="margin-bottom:30px">La programmation officielle est sur <a href="https://sub.vitry94.fr">sub.vitry94.fr</a>.</p><div class="dates" id="dates"></div></div></section>
 
@@ -119,22 +119,25 @@ const G=[ // slug, nom, fond, texte, description
 ["hip-hop","Hip-hop","#ead9e6","#24061f","Rap, boom bap, DJ sets et open mics."],
 ["afro","Afro","#c9aac3","#24061f","Afrobeat, kora, coupé-décalé et sons mandingues."],
 ["latin","Latin","#ead9e6","#24061f","Salsa, cumbia et percussions en grand format."],
-["reggae-dub","Reggae dub","#c9aac3","#24061f","Roots, dancehall et basses de sound system."],
+["reggae-dub","Reggae dub","#c9aac3","#24061f","Roots, dub et basses de sound system."],
 ["jazz","Jazz","#ead9e6","#24061f","Trios, cuivres et improvisations."],
-["soul-funk","Soul funk","#c9aac3","#24061f","Grandes voix, claviers et lignes de basse."]];
+["soul-funk","Soul funk","#c9aac3","#24061f","Grandes voix, claviers et lignes de basse."],
+["kompa","Kompa","#ead9e6","#24061f","Guitares, cuivres et rythme haïtien."],
+["zouk","Zouk","#c9aac3","#24061f","Mélodies et percussions des Antilles."],
+["dancehall","Dancehall","#ead9e6","#24061f","Riddims jamaïcains et DJ sets."]];
 // Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert ou Morceau), durée, date
 // Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
 const V=[
 ];
-// Prochaines dates : date, heure ("" si inconnue), affiche, style, genre du site ("" si aucun), dernier jour si plusieurs dates
+// Prochaines dates : date, heure ("" si inconnue), affiche, style, genres du site séparés par un espace ("" si aucun), dernier jour si plusieurs dates
 const D=[
 ["2027-01-08","","Afrobox","",""],
-["2027-01-09","","El K","Kompa, zouk, dancehall",""],
+["2027-01-09","","El K","Kompa, zouk, dancehall","kompa zouk dancehall"],
 ["2027-01-16","","Walabok","Rap","hip-hop"],
 ["2027-01-22","","DJ Lockxa","",""],
 ["2027-02-05","","Melodie Urban","",""],
 ["2027-02-06","","Soulofstrike – Axel Delapaix","Slam, rap","hip-hop"],
-["2027-02-12","","Culture Guinguette","Rock, metal, reggae, afro, afrobeat, dancehall, trap","","2027-02-14"],
+["2027-02-12","","Culture Guinguette","Rock, metal, reggae, afro, afrobeat, dancehall, trap","afro reggae-dub dancehall","2027-02-14"],
 ["2027-03-05","","Garcia85","Afro fusion, pop","afro"],
 ["2027-03-06","","Esther Mabatto","Afro it-makossa","afro"],
 ["2027-03-12","","Jaeyez","Rap","hip-hop"],
@@ -146,6 +149,9 @@ const $=i=>document.getElementById(i),g=s=>G.find(x=>x[0]===s),esc=s=>String(s).
 const day=s=>new Date(s+"T12:00"),fmt=(s,o)=>day(s).toLocaleDateString("fr-FR",o),P="#24061f",W="#fff";
 // dessins d'instruments, repère 200 x 200
 const I={
+"kompa":`<g transform="rotate(38 100 100)"><path d="M92-14h16v112H92z" fill="${P}"/><path d="M86-34h28v26H86z" fill="#9a5f8c"/><path d="M62 92q14 8 30 2h16q18 6 30-4 12 22-4 44 26 34 4 58-38 22-76 0-22-24 4-58-16-22-4-42z" fill="#7d3a6e"/><path d="M108 94q18 6 30-4 12 22-4 44 26 34 4 58-18 10-38 11z" fill="#4d1a44"/><path d="M76 122h48v10H76zM76 146h48v10H76z" fill="#fff"/><path d="M96-10v174M104-10v174" stroke="#fff" stroke-width="2"/><path d="M78 172h44v9H78z" fill="${P}"/></g>`,
+"zouk":`<g transform="translate(14 46) scale(.74)"><g transform="rotate(-24 70 150)"><path d="M62 92h16v104H62z" fill="${P}"/><ellipse cx="70" cy="58" rx="38" ry="48" fill="#7d3a6e"/><path d="M70 10a38 48 0 0 1 0 96 60 70 0 0 0 0-96" fill="#4d1a44"/><path d="M34 44h72M33 66h74" stroke="#fff" stroke-width="7"/></g><g transform="rotate(26 130 150)"><path d="M122 92h16v104h-16z" fill="${P}"/><ellipse cx="130" cy="58" rx="38" ry="48" fill="#5a2650"/><path d="M130 10a38 48 0 0 1 0 96 60 70 0 0 0 0-96" fill="#35102d"/><path d="M94 44h72M93 66h74" stroke="#fff" stroke-width="7"/></g></g>`,
+"dancehall":`<path d="M6 40h188v134H6z" fill="#7d3a6e"/><path d="M6 160h188v14H6z" fill="#4d1a44"/><circle cx="82" cy="100" r="56" fill="${P}"/><circle cx="82" cy="100" r="43" fill="none" stroke="#7d3a6e" stroke-width="3"/><circle cx="82" cy="100" r="32" fill="none" stroke="#7d3a6e" stroke-width="3"/><circle cx="82" cy="100" r="19" fill="#fff"/><circle cx="82" cy="100" r="5" fill="${P}"/><circle cx="166" cy="62" r="13" fill="#fff"/><path d="M166 62v54l-42 22" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M152 138h30v10h-30z" fill="${P}"/>`,
 "hip-hop":`<g transform="rotate(32 100 100)"><path d="M78 88h44l-9 104H87z" fill="${P}"/><path d="M100 88h22l-9 104h-13z" fill="#4d1a44"/><rect x="70" y="72" width="60" height="18" rx="5" fill="#9a5f8c"/><circle cx="100" cy="44" r="38" fill="${W}"/><path d="M100 6a38 38 0 0 1 0 76 60 60 0 0 0 0-76" fill="#d3bccf"/><path d="M66 30h68M62 46h76M68 62h64M84 10v68M100 6v76M116 10v68" stroke="${P}" stroke-width="3"/></g>`,
 "afro":`<path d="M45 40h110q0 46-32 70l14 82H63l14-82Q45 86 45 40" fill="#7d3a6e"/><path d="M110 40h45q0 46-32 70l14 82h-27z" fill="#4d1a44"/><ellipse cx="100" cy="40" rx="55" ry="17" fill="${W}"/><path d="M48 54l16 42 13-38 14 44 13-44 14 42 13-40 14 34 8-40M76 112h48" fill="none" stroke="${W}" stroke-width="5"/>`,
 "latin":`<path d="M22 62h68q12 64-10 126H32Q10 126 22 62" fill="#7d3a6e"/><path d="M62 62h28q12 64-10 126H62z" fill="#4d1a44"/><path d="M108 72h68q12 60-10 116h-48q-22-56-10-116" fill="#5a2650"/><path d="M148 72h28q12 60-10 116h-18z" fill="#35102d"/><ellipse cx="56" cy="62" rx="36" ry="12" fill="${W}"/><ellipse cx="142" cy="72" rx="36" ry="12" fill="${W}"/><path d="M20 82h72M106 92h72" stroke="${P}" stroke-width="6"/>`,
@@ -160,10 +166,10 @@ const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}<b>${es
 const chip=s=>{const x=g(s);return `<a class="chip" href="#${s}" style="background:${x[2]};color:${x[3]}">${x[1]}</a>`};
 const t0=new Date();t0.setHours(0,0,0,0);
 const full={weekday:"long",day:"numeric",month:"long",year:"numeric"},up=D.filter(d=>day(d[5]||d[0])>=t0);
-const dates=l=>l.length?l.map(([a,hr,n,st,ge,z])=>`<div class="date"><time datetime="${a}">${z?`<span class="rg">${day(a).getDate()}–${day(z).getDate()}</span>`:day(a).getDate()}<small>${fmt(a,{month:"long"})}</small></time><div><h3>${esc(n)}</h3>${st?`<p><strong>${esc(st)}</strong></p>`:""}<p>${z?`Du ${fmt(a,{weekday:"long",day:"numeric"})} au ${fmt(z,full)}`:fmt(a,full)}${hr?", "+esc(hr):""}</p></div>${ge?chip(ge):""}</div>`).join(""):"<p>Les prochaines dates seront annoncées ici.</p>";
+const dates=l=>l.length?l.map(([a,hr,n,st,ge,z])=>`<div class="date"><time datetime="${a}">${z?`<span class="rg">${day(a).getDate()}–${day(z).getDate()}</span>`:day(a).getDate()}<small>${fmt(a,{month:"long"})}</small></time><div><h3>${esc(n)}</h3>${st?`<p><strong>${esc(st)}</strong></p>`:""}<p>${z?`Du ${fmt(a,{weekday:"long",day:"numeric"})} au ${fmt(z,full)}`:fmt(a,full)}${hr?", "+esc(hr):""}</p></div>${ge?`<div class="chips">${ge.split(" ").map(chip).join("")}</div>`:""}</div>`).join(""):"<p>Les prochaines dates seront annoncées ici.</p>";
 
 // caisson
-$("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const r=346-i*46;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${r+20}" stroke="${P}" stroke-width="7"/><path id="p${i}" d="M400 ${400+r-12}a${r-12} ${r-12} 0 0 1 0 ${-2*(r-12)}a${r-12} ${r-12} 0 0 1 0 ${2*(r-12)}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="90" fill="${P}"/><text x="400" y="420" text-anchor="middle" fill="#fff" style="font:400 56px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
+$("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const R=367-i*32.5,r=R-25;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${R}" stroke="${P}" stroke-width="5"/><path id="p${i}" d="M400 ${400+r}a${r} ${r} 0 0 1 0 ${-2*r}a${r} ${r} 0 0 1 0 ${2*r}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="74" fill="${P}"/><text x="400" y="416" text-anchor="middle" fill="#fff" style="font:400 45px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
 
 if(V.length)$("last").href="#"+V[0][0];else{$("last").href=CHAINE;$("last").textContent="S'abonner sur YouTube"}
 $("recent").innerHTML=V.slice(0,6).map(card).join("");$("next").innerHTML=dates(up.slice(0,4));$("dates").innerHTML=dates(up);
@@ -182,7 +188,7 @@ const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponen
  $("play")?.addEventListener("click",()=>{$("screen").innerHTML=`<iframe title="${esc(v[3])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[1])}?autoplay=1"></iframe>`});
  $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${esc(v[3])}, live au Sub</p>${chip(v[4])}</div><dl><dt>Date</dt><dd>${fmt(v[7],{day:"numeric",month:"long",year:"numeric"})}</dd><dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
  $("same").innerHTML=V.filter(x=>x[4]===v[4]&&x!==v).map(card).join("")};
-const showGenre=x=>{$("ghead").style.cssText=`background:${x[2]};color:${x[3]}`;$("ghead").innerHTML=`<div class="w"><div class="txt"><h1>${x[1]}</h1><p>${x[4]}</p></div>${ic(x[0])}</div>`;$("glist").innerHTML=V.filter(v=>v[4]===x[0]).map(card).join("")||"<p>Le premier live de ce genre arrive bientôt.</p>";const gd=up.filter(d=>d[4]===x[0]);$("gd").innerHTML=gd.length?`<h2 style="margin-bottom:20px">Prochaines dates</h2>${dates(gd)}`:"";$("gnav").innerHTML=G.filter(y=>y!==x).map(y=>chip(y[0])).join("")};
+const showGenre=x=>{$("ghead").style.cssText=`background:${x[2]};color:${x[3]}`;$("ghead").innerHTML=`<div class="w"><div class="txt"><h1>${x[1]}</h1><p>${x[4]}</p></div>${ic(x[0])}</div>`;$("glist").innerHTML=V.filter(v=>v[4]===x[0]).map(card).join("")||"<p>Le premier live de ce genre arrive bientôt.</p>";const gd=up.filter(d=>d[4].split(" ").includes(x[0]));$("gd").innerHTML=gd.length?`<h2 style="margin-bottom:20px">Prochaines dates</h2>${dates(gd)}`:"";$("gnav").innerHTML=G.filter(y=>y!==x).map(y=>chip(y[0])).join("")};
 const route=(e)=>{const h=location.hash.slice(1),v=V.find(x=>x[0]===h),x=g(h);let s=v?"video":x?"genre":["genres","lives","agenda","infos"].includes(h)?h:"accueil";
  if(v)showVideo(v);if(x)showGenre(x);
  document.querySelectorAll("[data-view]").forEach(n=>n.hidden=n.dataset.view!==s);
