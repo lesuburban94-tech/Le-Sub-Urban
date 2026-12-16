@@ -48,7 +48,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 <section data-view="accueil">
  <div class="hero"><svg class="waves" id="waves" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1280 700" aria-hidden="true"></svg><div class="w"><div><h1>Le Sub Urban</h1><p>Les concerts du Sub, à Vitry-sur-Seine, filmés sur scène. Choisis un genre sur le caisson.</p><div class="row"><a class="btn" id="last" href="#lives">Voir le dernier live</a></div></div>
  <svg class="sub" id="sub" viewBox="0 0 800 800" role="group" aria-label="Caisson de basse : chaque anneau ouvre un genre"></svg></div><svg class="crowd" id="crowd" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1280 110" aria-hidden="true"></svg></div>
- <div class="band w"><div class="row between"><h2>Derniers lives</h2><a id="tl" href="#lives">Tous les lives</a></div><div class="soon" id="soon" hidden><video id="iv" src="visuels/intro.mp4" poster="visuels/intro.jpg" muted playsinline preload="metadata" aria-label="Animation du logo Le Sub Urban, sans son"></video><div><h3>Premier live bientôt</h3><p>Une sélection de concerts, validée avec les artistes. Abonne-toi à la chaîne pour voir le premier dès sa sortie.</p><a class="btn" href="https://www.youtube.com/@LeSubUrban">Aller sur la chaîne</a></div></div><div class="grid" id="recent"></div></div>
+ <div class="band w"><div class="row between"><h2>Derniers lives</h2><a id="tl" href="#lives">Tous les lives</a></div><div class="soon" id="soon" hidden><video id="iv" src="visuels/intro.mp4" poster="visuels/intro.jpg" muted playsinline preload="metadata" aria-label="Animation du logo Le Sub Urban, sans son"></video><div><h3>Premier live bientôt</h3><p>Les concerts sont en cours de préparation. Abonne-toi à la chaîne pour voir le premier dès sa sortie.</p><a class="btn" href="https://www.youtube.com/@LeSubUrban">Aller sur la chaîne</a></div></div><div class="grid" id="recent"></div></div>
  <div style="background:var(--plum);color:#fff;--line:#7d4c70"><div class="band w"><div class="row between"><h2>Prochaines dates</h2><a href="#agenda">Tout l'agenda</a></div><div class="dates" id="next"></div></div></div>
 </section>
 
@@ -105,7 +105,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-conte
 
 <section data-view="infos" hidden><div style="background:var(--soft)"><div class="band w"><h1>La salle</h1><p style="margin-top:14px;font-size:20px">Le Sub est la scène municipale de musiques actuelles de Vitry-sur-Seine. Ce site garde la trace des concerts qui s'y jouent.</p></div></div>
 <div class="band w about"><div><h2>Venir au Sub</h2><dl style="margin-top:20px"><dt>Adresse</dt><dd>2, place Saint-Just<br>94400 Vitry-sur-Seine</dd><dt>Tram</dt><dd>T9, arrêt Hôtel de ville</dd><dt>RER</dt><dd>RER C, gare de Vitry-sur-Seine, puis bus 180 jusqu'à Hôtel de ville</dd><dt>Métro</dt><dd>Ligne 7, Villejuif – Louis Aragon, puis bus 180 jusqu'à Hôtel de ville</dd><dt>Vélib'</dt><dd>Station 44005, place Saint-Just</dd><dt>Programme</dt><dd><a href="https://sub.vitry94.fr">sub.vitry94.fr</a></dd></dl></div>
-<div><h2>Artistes filmés</h2><p style="margin-top:20px">Le site et la chaîne présentent une sélection : seuls les lives choisis et validés avec les artistes sont publiés. Chaque vidéo renvoie vers leurs propres réseaux. Pour corriger un crédit ou retirer une vidéo, écris-nous.</p><h2 style="margin-top:36px">Contact</h2><p style="margin-top:16px;font-weight:600;overflow-wrap:anywhere"><a href="mailto:lesuburban94@gmail.com">lesuburban94@gmail.com</a></p></div></div></section>
+<div><h2>Artistes filmés</h2><p style="margin-top:20px">Chaque live sera publié avec l'accord écrit de l'artiste. Pour corriger un crédit ou retirer une vidéo, écris-nous.</p><h2 style="margin-top:36px">Contact</h2><p style="margin-top:16px;font-weight:600;overflow-wrap:anywhere"><a href="mailto:lesuburban94@gmail.com">lesuburban94@gmail.com</a></p></div></div></section>
 </main>
 
 <style>footer{background:var(--plum);color:#fff}footer .w{padding-block:36px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}</style>
@@ -125,8 +125,8 @@ const G=[ // slug, nom, fond, texte, description
 ["kompa","Kompa","#ead9e6","#24061f","Guitares, cuivres et rythme haïtien."],
 ["zouk","Zouk","#c9aac3","#24061f","Mélodies et percussions des Antilles."],
 ["dancehall","Dancehall","#ead9e6","#24061f","Riddims jamaïcains et DJ sets."]];
-// Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert ou Morceau), durée, date, réseaux de l'artiste (facultatif)
-// Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16",{Instagram:"https://www.instagram.com/…",YouTube:"https://www.youtube.com/@…"}],
+// Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert ou Morceau), durée, date
+// Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
 const V=[
 ];
 // Prochaines dates : date, heure, affiche, style, genres du site séparés par un espace, dernier jour si plusieurs, tarif, fiche officielle, remarque
@@ -187,7 +187,7 @@ const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").v
 const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponent(v[1]);
  $("screen").innerHTML=pic(v)+(!v[1]?`<span class="btn" style="cursor:default">Vidéo bientôt en ligne</span>`:EMBED?`<button class="btn" id="play">Lancer la vidéo</button>`:`<a class="btn" href="${u}">Regarder sur YouTube</a>`);
  $("play")?.addEventListener("click",()=>{$("screen").innerHTML=`<iframe title="${esc(v[3])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[1])}?autoplay=1"></iframe>`});
- $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${esc(v[3])}, live au Sub</p>${chip(v[4])}${v[8]?`<h2 style="font-size:22px;margin:28px 0 12px">Suivre ${esc(v[2])}</h2><div class="row">${Object.entries(v[8]).filter(([,u])=>/^https:\/\//.test(u)).map(([n,u])=>`<a class="btn alt" href="${esc(u)}">${esc(n)}</a>`).join("")}</div>`:""}</div><dl><dt>Date</dt><dd>${fmt(v[7],{day:"numeric",month:"long",year:"numeric"})}</dd><dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
+ $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${esc(v[3])}, live au Sub</p>${chip(v[4])}</div><dl><dt>Date</dt><dd>${fmt(v[7],{day:"numeric",month:"long",year:"numeric"})}</dd><dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
  $("same").innerHTML=V.filter(x=>x[4]===v[4]&&x!==v).map(card).join("")};
 const showGenre=x=>{$("ghead").style.cssText=`background:${x[2]};color:${x[3]}`;$("ghead").innerHTML=`<div class="w"><div class="txt"><h1>${x[1]}</h1><p>${x[4]}</p></div>${ic(x[0])}</div>`;$("glist").innerHTML=V.filter(v=>v[4]===x[0]).map(card).join("")||"<p>Le premier live de ce genre arrive bientôt.</p>";const gd=up.filter(d=>d[4].split(" ").includes(x[0]));$("gd").innerHTML=gd.length?`<h2 style="margin-bottom:20px">Prochaines dates</h2>${dates(gd)}`:"";$("gnav").innerHTML=G.filter(y=>y!==x).map(y=>chip(y[0])).join("")};
 const route=(e)=>{const h=location.hash.slice(1),v=V.find(x=>x[0]===h),x=g(h);let s=v?"video":x?"genre":["genres","lives","agenda","infos"].includes(h)?h:"accueil";
