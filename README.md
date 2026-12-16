@@ -10,12 +10,12 @@ Site des concerts filmés au Sub, à Vitry-sur-Seine. Maquette en préparation, 
 Dans `index.html`, cherche `À MODIFIER`. Tout est regroupé à cet endroit :
 
 - `CHAINE` : adresse de la chaîne YouTube
-- `EMBED` : mettre `true` pour lire les vidéos dans la page
+- `EMBED` : `true` lit les vidéos dans la page, `false` renvoie vers YouTube
 - `G` : les genres
 - `V` : les lives (identifiant YouTube, artiste, titre, genre, format, durée, date)
 - `D` : les prochaines dates
 
-Les artistes, titres et dates actuels sont des exemples à remplacer.
+Un modèle de ligne est donné au-dessus de chaque liste. Tant qu'une liste est vide, le site affiche un message d'attente.
 
 ## Couleurs
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Le Sub Urban</title>
-<meta name="claude:search" content="Site de vidéos live de concerts pour Le Sub, salle de Vitry-sur-Seine. On choisit un genre sur un grand caisson de basse blanc et prune, on parcourt les lives, on ouvre une vidéo et on consulte l'agenda. Maquette de site de salle de concert, webTV musicale, avec contenus d'exemple.">
+<meta name="claude:search" content="Site de vidéos live de concerts pour Le Sub, salle de Vitry-sur-Seine. On choisit un genre sur un grand caisson de basse blanc et prune, on parcourt les lives, on ouvre une vidéo et on consulte l'agenda. Maquette de site de salle de concert, webTV musicale.">
 <link rel="icon" href="visuels/Le_Sub_Urban_blanc_photo_profil_800x800.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
@@ -46,7 +46,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 <section data-view="accueil">
  <div class="hero"><div class="w"><div><h1>Le Sub Urban</h1><p>Les concerts du Sub, à Vitry-sur-Seine, filmés sur scène. Choisis un genre sur le caisson.</p><div class="row"><a class="btn" id="last" href="#lives">Voir le dernier live</a></div></div>
  <svg class="sub" id="sub" viewBox="0 0 800 800" role="group" aria-label="Caisson de basse : chaque anneau ouvre un genre"></svg></div></div>
- <div class="band w"><div class="row between"><h2>Derniers lives</h2><a href="#lives">Tous les lives</a></div><div class="grid" id="recent"></div><p class="note" style="margin-top:22px">Artistes, titres et dates d'exemple, à remplacer par les vrais contenus.</p></div>
+ <div class="band w"><div class="row between"><h2>Derniers lives</h2><a href="#lives">Tous les lives</a></div><div class="grid" id="recent"></div></div>
  <div style="background:var(--plum);color:#fff;--line:#7d4c70"><div class="band w"><div class="row between"><h2>Prochaines dates</h2><a href="#agenda">Tout l'agenda</a></div><div class="dates" id="next"></div></div></div>
 </section>
 
@@ -92,7 +92,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-conte
 #gnav .chip{min-height:44px;padding:10px 18px}
 @media(max-width:560px){.date{grid-template-columns:76px minmax(0,1fr)}.date .chip{grid-column:2}}
 </style>
-<section data-view="agenda" hidden><div class="band w"><h1 style="margin-bottom:12px">Agenda</h1><p style="margin-bottom:30px">Dates d'exemple. La programmation officielle est sur <a href="https://sub.vitry94.fr">sub.vitry94.fr</a>.</p><div class="dates" id="dates"></div></div></section>
+<section data-view="agenda" hidden><div class="band w"><h1 style="margin-bottom:12px">Agenda</h1><p style="margin-bottom:30px">La programmation officielle est sur <a href="https://sub.vitry94.fr">sub.vitry94.fr</a>.</p><div class="dates" id="dates"></div></div></section>
 
 <section data-view="infos" hidden><div style="background:var(--soft)"><div class="band w"><h1>La salle</h1><p style="margin-top:14px;font-size:20px">Le Sub est la scène municipale de musiques actuelles de Vitry-sur-Seine. Ce site garde la trace des concerts qui s'y jouent.</p></div></div>
 <div class="band w about"><div><h2>Venir au Sub</h2><dl style="margin-top:20px"><dt>Adresse</dt><dd>2, place Saint-Just<br>94400 Vitry-sur-Seine</dd><dt>Bus</dt><dd>Ligne 183, arrêt Hôtel-de-Ville</dd><dt>Programme</dt><dd><a href="https://sub.vitry94.fr">sub.vitry94.fr</a></dd></dl></div>
@@ -105,7 +105,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-conte
 <script>{
 /* ====== À MODIFIER ====== */
 const CHAINE="";      // adresse de la chaîne YouTube
-const EMBED=false;    // passer à true sur l'hébergement définitif : lecture dans la page
+const EMBED=true;     // lecture des vidéos dans la page
 const G=[ // slug, nom, fond, texte, description
 ["hip-hop","Hip-hop","#ead9e6","#24061f","Rap, boom bap, DJ sets et open mics."],
 ["afro","Afro","#c9aac3","#24061f","Afrobeat, kora, coupé-décalé et sons mandingues."],
@@ -113,22 +113,14 @@ const G=[ // slug, nom, fond, texte, description
 ["reggae-dub","Reggae dub","#c9aac3","#24061f","Roots, dancehall et basses de sound system."],
 ["jazz","Jazz","#ead9e6","#24061f","Trios, cuivres et improvisations."],
 ["soul-funk","Soul funk","#c9aac3","#24061f","Grandes voix, claviers et lignes de basse."]];
-// id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format, durée, date
+// Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert ou Morceau), durée, date
+// Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
 const V=[
-["v1","","Ligne 183","Dernier arrêt","hip-hop","Concert","58:20","2026-11-28"],
-["v2","","Nala Koredi","Deux rives","afro","Morceau","4:42","2026-11-21"],
-["v3","","Trio Gagarine","Orbite basse","jazz","Concert","1:04:10","2026-11-14"],
-["v4","","Sonora Ardoines","Cumbia du port","latin","Morceau","5:08","2026-11-07"],
-["v5","","Commune Dub","Écho de dalle","reggae-dub","Concert","1:12:35","2026-10-24"],
-["v6","","Odessa Blue","Reste un peu","soul-funk","Morceau","3:56","2026-10-17"],
-["v7","","Mira Kassé","Seize mesures","hip-hop","Morceau","3:31","2026-10-10"],
-["v8","","Baobab Express","Nuit à Vitry","afro","Concert","1:08:02","2026-10-03"],
-["v9","","Quintet Saint-Just","Place vide","jazz","Morceau","6:47","2026-09-26"],
-["v10","","La Clave 94","Sin parar","latin","Concert","55:16","2026-09-19"],
-["v11","","Selecta Nour","Basse continue","reggae-dub","Morceau","4:25","2026-09-12"],
-["v12","","Les Bleus de Chauffe","Moteur funk","soul-funk","Concert","1:01:44","2026-09-05"]];
-// date, heure, affiche, genre
-const D=[["2027-01-16","20 h","Mira Kassé + open mic","hip-hop"],["2027-01-29","20 h","Baobab Express","afro"],["2027-02-12","20 h","Quintet Saint-Just","jazz"],["2027-02-27","20 h","La Clave 94","latin"],["2027-03-13","20 h","Commune Dub + Selecta Nour","reggae-dub"]];
+];
+// Prochaines dates : date, heure, affiche, genre
+// Modèle : ["2027-01-16","20 h","Artiste","hip-hop"],
+const D=[
+];
 /* ====== FIN ====== */
 
 const $=i=>document.getElementById(i),g=s=>G.find(x=>x[0]===s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -153,13 +145,13 @@ const up=D.filter(d=>day(d[0])>=t0),dates=l=>l.length?l.map(d=>`<div class="date
 // caisson
 $("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const r=346-i*46;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${r+20}" stroke="${P}" stroke-width="7"/><path id="p${i}" d="M400 ${400+r-12}a${r-12} ${r-12} 0 0 1 0 ${-2*(r-12)}a${r-12} ${r-12} 0 0 1 0 ${2*(r-12)}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="90" fill="${P}"/><text x="400" y="420" text-anchor="middle" fill="#fff" style="font:400 56px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
 
-$("last").href="#"+V[0][0];
-$("recent").innerHTML=V.slice(0,6).map(card).join("");$("next").innerHTML=dates(up.slice(0,3));$("dates").innerHTML=dates(up);
+if(V.length)$("last").href="#"+V[0][0];else{$("last").href="#genres";$("last").textContent="Voir les genres"}
+$("recent").innerHTML=V.slice(0,6).map(card).join("")||"<p>Les premiers lives arrivent bientôt.</p>";$("next").innerHTML=dates(up.slice(0,3));$("dates").innerHTML=dates(up);
 $("tiles").innerHTML=G.map(x=>`<a class="tile" href="#${x[0]}" style="background:${x[2]};color:${x[3]}"><h2>${x[1]}</h2>${ic(x[0])}<span>${x[4]}</span></a>`).join("");
 $("fg").insertAdjacentHTML("beforeend",G.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join(""));
 $("yt").innerHTML=CHAINE?`<a class="btn alt" href="${esc(CHAINE)}">S'abonner sur YouTube</a>`:"Chaîne YouTube : ouverture prochaine";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(card).join("");$("none").hidden=l.length>0};
+const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(card).join("");$("none").hidden=l.length>0||!V.length;if(!V.length)$("all").innerHTML="<p>Les premiers lives arrivent bientôt.</p>"};document.querySelector(".tools").hidden=!V.length;
 ["q","fg","ff"].forEach(i=>$(i).addEventListener("input",filter));filter();
 
 const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponent(v[1]);
