@@ -45,7 +45,14 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 @keyframes boum{30%{transform:scale(1.03)}}
 @media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:8px}.sub{width:108%;margin:0 -4% -12%}.hero p{margin:12px 0 18px}}
 </style>
+<style>
+.pin{background:var(--plum);color:#fff}.pin .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,4vw,48px);align-items:center;padding-block:clamp(18px,3vw,36px)}
+.pin .th{margin:0}.pin h2{font-size:clamp(34px,5vw,60px)}.pin p{margin:10px 0 20px;font-size:18px}.pin .btn{background:#fff;color:var(--plum);border-color:#fff}
+.th i{position:absolute;left:8px;top:8px;background:#7d3a6e;color:#fff;font:800 13px Figtree,sans-serif;padding:3px 10px}
+@media(max-width:700px){.pin .w{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section data-view="accueil">
+ <div class="pin" id="pin" hidden></div>
  <div class="hero"><svg class="waves" id="waves" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1280 700" aria-hidden="true"></svg><div class="w"><div><h1>Le Sub Urban</h1><p>Les concerts du Sub, à Vitry-sur-Seine, filmés sur scène. Choisis un genre sur le caisson.</p><div class="row"><a class="btn" id="last" href="#lives">Voir le dernier live</a></div></div>
  <svg class="sub" id="sub" viewBox="0 0 800 800" role="group" aria-label="Caisson de basse : chaque anneau ouvre un genre"></svg></div><svg class="crowd" id="crowd" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1280 110" aria-hidden="true"></svg></div>
  <div class="band w"><div class="row between"><h2>Derniers lives</h2><a id="tl" href="#lives">Tous les lives</a></div><div class="soon" id="soon" hidden><video id="iv" src="visuels/intro.mp4" poster="visuels/intro.jpg" muted playsinline preload="metadata" aria-label="Animation du logo Le Sub Urban, sans son"></video><div><h3>Premier live bientôt</h3><p>Les concerts sont en cours de préparation. Abonne-toi à la chaîne pour voir le premier dès sa sortie.</p><a class="btn" href="https://www.youtube.com/@LeSubUrban">Aller sur la chaîne</a></div></div><div class="grid" id="recent"></div></div>
@@ -129,6 +136,7 @@ const G=[ // slug, nom, fond, texte, description
 ["dancehall","Dancehall","#ead9e6","#24061f","Riddims jamaïcains et DJ sets."]];
 // Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert, Morceau ou Extrait), durée, date du concert. Genre et date peuvent rester vides ("")
 // Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
+const PIN="v1";       // live épinglé tout en haut ("" pour ne rien épingler)
 const V=[
 ["v8","tZK-ZkCQW5s","VPR Mafia","Partie 1","hip-hop","Extrait","2:40",""],
 ["v6","I-WCKNrnZps","Rumba Caraïbe","Partie 1","latin","Extrait","2:01","2026-02-21"],
@@ -175,7 +183,7 @@ const art=v=>{const n=+v[0].slice(1),c=g(v[4])[2],x=n%2?60:140;
  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${c}" d="M0 0h320v180H0z"/><path d="M${x} -10L${x-70} 180h150zM${320-x} -10l-30 190h120z" fill="#fff" opacity=".22"/><path d="M0 152q160-18 320 0v28H0z" fill="${P}" opacity=".9"/><g transform="translate(${n%2?128:18} ${n%3*4+2}) scale(.86)">${I[v[4]]}</g>${[...Array(14)].map((_,i)=>`<circle cx="${i*25+(n*7+i*i)%12}" cy="${176-(i*n)%9}" r="11" fill="#12020f"/>`).join("")}</svg>`};
 const pic=(v,big)=>(v[4]?art(v):"")+(EMBED&&v[1]?`<img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v[1])}/${big?"maxres":"hq"}default.jpg">`:"");
 const dt=s=>s?fmt(s,{day:"numeric",month:"long",year:"numeric"}):"";
-const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}<b>${esc(v[6])}</b></span><h3>${esc(v[2])}</h3><p>${esc(v[3])}${v[7]?", "+dt(v[7]):""}</p></a>`;
+const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}${v[0]===PIN?"<i>À la une</i>":""}<b>${esc(v[6])}</b></span><h3>${esc(v[2])}</h3><p>${esc(v[3])}${v[7]?", "+dt(v[7]):""}</p></a>`;
 const chip=s=>{const x=g(s);return `<a class="chip" href="#${s}" style="background:${x[2]};color:${x[3]}">${x[1]}</a>`};
 const t0=new Date();t0.setHours(0,0,0,0);
 const full={weekday:"long",day:"numeric",month:"long",year:"numeric"},up=D.filter(d=>day(d[5]||d[0])>=t0);
@@ -185,6 +193,7 @@ const dates=l=>l.length?l.map(([a,hr,n,st,ge,z,px,url,nb])=>`<div class="date"><
 $("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const R=367-i*32.5,r=R-25;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${R}" stroke="${P}" stroke-width="5"/><path id="p${i}" d="M400 ${400+r}a${r} ${r} 0 0 1 0 ${-2*r}a${r} ${r} 0 0 1 0 ${2*r}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="74" fill="${P}"/><text x="400" y="416" text-anchor="middle" fill="#fff" style="font:400 45px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
 
 if(V.length)$("last").href="#"+V[0][0];else{$("last").href=CHAINE;$("last").textContent="S'abonner sur YouTube"}
+const pv=V.find(v=>v[0]===PIN);if(pv){$("pin").hidden=false;$("pin").innerHTML=`<div class="w"><a class="th" href="#${pv[0]}" tabindex="-1" aria-hidden="true">${pic(pv,1)}<b>${esc(pv[6])}</b></a><div><h2>${esc(pv[2])}</h2><p>${esc(pv[3])}${pv[7]?", "+dt(pv[7]):""}</p><a class="btn" href="#${pv[0]}">Regarder le live</a></div></div>`}
 $("recent").innerHTML=V.slice(0,9).map(card).join("");$("next").innerHTML=dates(up.slice(0,4));$("dates").innerHTML=dates(up);
 if(!V.length){$("soon").hidden=false;$("tl").hidden=true;const iv=$("iv"),go=()=>{iv.currentTime=0;iv.play().catch(()=>{})};iv.addEventListener("click",go);if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const ob=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();ob.disconnect()}},{threshold:.5});ob.observe(iv)}}
 $("waves").innerHTML=[...Array(12)].map((_,i)=>`<circle cx="905" cy="350" r="${420+i*62}" fill="none" stroke="#f1e6ee" stroke-width="15"/>`).join("");
@@ -193,7 +202,7 @@ $("tiles").innerHTML=G.map(x=>`<a class="tile" href="#${x[0]}" style="background
 $("fg").insertAdjacentHTML("beforeend",G.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join(""));
 $("yt").innerHTML=CHAINE?`<a class="btn alt" href="${esc(CHAINE)}">S'abonner sur YouTube</a>`:"Chaîne YouTube : ouverture prochaine";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(v=>`<div>${card(v)}${yt(v)}</div>`).join("");$("none").hidden=l.length>0||!V.length;if(!V.length)$("all").innerHTML="<p>Les premiers lives arrivent bientôt.</p>"};document.querySelector(".tools").hidden=!V.length;
+const filter=()=>{const l=[...V].sort((a,b)=>(b[0]===PIN)-(a[0]===PIN)).filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(v=>`<div>${card(v)}${yt(v)}</div>`).join("");$("none").hidden=l.length>0||!V.length;if(!V.length)$("all").innerHTML="<p>Les premiers lives arrivent bientôt.</p>"};document.querySelector(".tools").hidden=!V.length;
 ["q","fg","ff"].forEach(i=>$(i).addEventListener("input",filter));filter();
 
 const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponent(v[1]);
