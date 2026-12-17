@@ -83,7 +83,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 @media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools label:first-child{grid-column:1/-1}}
 </style>
 <section data-view="lives" hidden><div class="band w"><h1>Tous les lives</h1>
-<div class="tools"><label>Artiste ou morceau<input id="q" type="search" autocomplete="off"></label><label>Genre<select id="fg"><option value="">Tous</option></select></label><label>Format<select id="ff"><option value="">Tous</option><option>Concert</option><option>Morceau</option></select></label></div>
+<div class="tools"><label>Artiste ou morceau<input id="q" type="search" autocomplete="off"></label><label>Genre<select id="fg"><option value="">Tous</option></select></label><label>Format<select id="ff"><option value="">Tous</option><option>Concert</option><option>Morceau</option><option>Extrait</option></select></label></div>
 <div class="grid" id="all"></div><p id="none" hidden>Aucun live ne correspond. Essaie un autre nom ou remets les filtres sur « Tous ».</p></div></section>
 
 <style>
@@ -92,7 +92,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .about{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr)}}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-content:start}dt{font-weight:800}dd{margin:0}
 </style>
-<section data-view="video" hidden><div class="watch"><div class="w" style="padding-block:20px"><div class="screen" id="screen"></div></div></div><div class="band w"><div class="about" id="about"></div><h2 style="margin:52px 0 22px">Dans le même genre</h2><div class="grid" id="same"></div></div></section>
+<section data-view="video" hidden><div class="watch"><div class="w" style="padding-block:20px"><div class="screen" id="screen"></div></div></div><div class="band w"><div class="about" id="about"></div><h2 id="st" style="margin:52px 0 22px">Dans le même genre</h2><div class="grid" id="same"></div></div></section>
 
 <style>
 .date{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:18px 0;border-top:2px solid var(--line)}
@@ -127,9 +127,17 @@ const G=[ // slug, nom, fond, texte, description
 ["kompa","Kompa","#ead9e6","#24061f","Guitares, cuivres et rythme haïtien."],
 ["zouk","Zouk","#c9aac3","#24061f","Mélodies et percussions des Antilles."],
 ["dancehall","Dancehall","#ead9e6","#24061f","Riddims jamaïcains et DJ sets."]];
-// Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert ou Morceau), durée, date
+// Lives, du plus récent au plus ancien : id, YouTube (11 caractères de l'adresse), artiste, titre, genre, format (Concert, Morceau ou Extrait), durée, date du concert. Genre et date peuvent rester vides ("")
 // Modèle : ["v1","XXXXXXXXXXX","Artiste","Titre","hip-hop","Morceau","4:12","2027-01-16"],
 const V=[
+["v8","tZK-ZkCQW5s","VPR Mafia","Partie 1","hip-hop","Extrait","2:40",""],
+["v6","I-WCKNrnZps","Rumba Caraïbe","Partie 1","latin","Extrait","2:01","2026-02-21"],
+["v7","i-Yz2nsQgpI","Rumba Caraïbe","Partie 2","latin","Extrait","5:42","2026-02-21"],
+["v5","nkWLobYyR8c","Malone","Partie 2","","Extrait","4:13","2026-03-14"],
+["v3","6JSu9AEc9fY","Meezyy","Partie 1","afro","Extrait","6:43","2025-11-14"],
+["v4","Q4nxsLLcGCc","Meezyy","Partie 2","afro","Extrait","3:31","2025-11-14"],
+["v2","RCmJFRYJIXM","Guy Bilong","Partie 3","afro","Extrait","5:12","2026-10-02"],
+["v1","4_A8rmNje3w","Busta Flex","Live au Sub","hip-hop","Extrait","3:09","2026-03-07"],
 ];
 // Prochaines dates : date, heure, affiche, style, genres du site séparés par un espace, dernier jour si plusieurs, tarif, fiche officielle, remarque
 // Source : sub.vitry94.fr. Mettre "" quand une information manque.
@@ -164,8 +172,9 @@ const I={
 const ic=s=>`<svg viewBox="0 0 200 200" aria-hidden="true">${I[s]}</svg>`;
 const art=v=>{const n=+v[0].slice(1),c=g(v[4])[2],x=n%2?60:140;
  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${c}" d="M0 0h320v180H0z"/><path d="M${x} -10L${x-70} 180h150zM${320-x} -10l-30 190h120z" fill="#fff" opacity=".22"/><path d="M0 152q160-18 320 0v28H0z" fill="${P}" opacity=".9"/><g transform="translate(${n%2?128:18} ${n%3*4+2}) scale(.86)">${I[v[4]]}</g>${[...Array(14)].map((_,i)=>`<circle cx="${i*25+(n*7+i*i)%12}" cy="${176-(i*n)%9}" r="11" fill="#12020f"/>`).join("")}</svg>`};
-const pic=v=>art(v)+(EMBED&&v[1]?`<img alt="" src="https://i.ytimg.com/vi/${esc(v[1])}/hqdefault.jpg">`:"");
-const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}<b>${esc(v[6])}</b></span><h3>${esc(v[2])}</h3><p>${esc(v[3])}, ${fmt(v[7],{day:"numeric",month:"long",year:"numeric"})}</p></a>`;
+const pic=(v,big)=>(v[4]?art(v):"")+(EMBED&&v[1]?`<img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v[1])}/${big?"maxres":"hq"}default.jpg">`:"");
+const dt=s=>s?fmt(s,{day:"numeric",month:"long",year:"numeric"}):"";
+const card=v=>`<a class="card" href="#${v[0]}"><span class="th">${pic(v)}<b>${esc(v[6])}</b></span><h3>${esc(v[2])}</h3><p>${esc(v[3])}${v[7]?", "+dt(v[7]):""}</p></a>`;
 const chip=s=>{const x=g(s);return `<a class="chip" href="#${s}" style="background:${x[2]};color:${x[3]}">${x[1]}</a>`};
 const t0=new Date();t0.setHours(0,0,0,0);
 const full={weekday:"long",day:"numeric",month:"long",year:"numeric"},up=D.filter(d=>day(d[5]||d[0])>=t0);
@@ -175,7 +184,7 @@ const dates=l=>l.length?l.map(([a,hr,n,st,ge,z,px,url,nb])=>`<div class="date"><
 $("sub").innerHTML=`<g class="cone"><circle cx="400" cy="400" r="388" fill="#fff" stroke="${P}" stroke-width="18"/>${G.map((x,i)=>{const R=367-i*32.5,r=R-25;return `<a class="ring" href="#${x[0]}" aria-label="${x[1]}"><circle cx="400" cy="400" r="${R}" stroke="${P}" stroke-width="5"/><path id="p${i}" d="M400 ${400+r}a${r} ${r} 0 0 1 0 ${-2*r}a${r} ${r} 0 0 1 0 ${2*r}" fill="none"/><text text-anchor="middle"><textPath href="#p${i}" startOffset="50%">${x[1]}</textPath></text></a>`}).join("")}<circle cx="400" cy="400" r="74" fill="${P}"/><text x="400" y="416" text-anchor="middle" fill="#fff" style="font:400 45px 'Bowlby One',Impact,sans-serif">SUB</text></g>`;
 
 if(V.length)$("last").href="#"+V[0][0];else{$("last").href=CHAINE;$("last").textContent="S'abonner sur YouTube"}
-$("recent").innerHTML=V.slice(0,6).map(card).join("");$("next").innerHTML=dates(up.slice(0,4));$("dates").innerHTML=dates(up);
+$("recent").innerHTML=V.slice(0,9).map(card).join("");$("next").innerHTML=dates(up.slice(0,4));$("dates").innerHTML=dates(up);
 if(!V.length){$("soon").hidden=false;$("tl").hidden=true;const iv=$("iv"),go=()=>{iv.currentTime=0;iv.play().catch(()=>{})};iv.addEventListener("click",go);if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const ob=new IntersectionObserver(e=>{if(e[0].isIntersecting){go();ob.disconnect()}},{threshold:.5});ob.observe(iv)}}
 $("waves").innerHTML=[...Array(12)].map((_,i)=>`<circle cx="905" cy="350" r="${420+i*62}" fill="none" stroke="#f1e6ee" stroke-width="15"/>`).join("");
 $("crowd").innerHTML=[...Array(31)].map((_,i)=>`<circle cx="${i*44-12}" cy="${38+(i*i*13)%22}" r="${30+(i*7)%9}" fill="${P}"/>`).join("")+`<path fill="${P}" d="M0 50h1280v90H0z"/>`;
@@ -187,10 +196,10 @@ const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").v
 ["q","fg","ff"].forEach(i=>$(i).addEventListener("input",filter));filter();
 
 const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponent(v[1]);
- $("screen").innerHTML=pic(v)+(!v[1]?`<span class="btn" style="cursor:default">Vidéo bientôt en ligne</span>`:EMBED?`<button class="btn" id="play">Lancer la vidéo</button>`:`<a class="btn" href="${u}">Regarder sur YouTube</a>`);
+ $("screen").innerHTML=pic(v,1)+(!v[1]?`<span class="btn" style="cursor:default">Vidéo bientôt en ligne</span>`:EMBED?`<button class="btn" id="play">Lancer la vidéo</button>`:`<a class="btn" href="${u}">Regarder sur YouTube</a>`);
  $("play")?.addEventListener("click",()=>{$("screen").innerHTML=`<iframe title="${esc(v[3])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[1])}?autoplay=1"></iframe>`});
- $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${esc(v[3])}, live au Sub</p>${chip(v[4])}</div><dl><dt>Date</dt><dd>${fmt(v[7],{day:"numeric",month:"long",year:"numeric"})}</dd><dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
- $("same").innerHTML=V.filter(x=>x[4]===v[4]&&x!==v).map(card).join("")};
+ $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${/live au sub/i.test(v[3])?esc(v[3]):esc(v[3])+", live au Sub"}</p>${v[4]?chip(v[4]):""}</div><dl>${v[7]?`<dt>Concert</dt><dd>${dt(v[7])}</dd>`:""}<dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
+ const sm=V.filter(x=>v[4]&&x[4]===v[4]&&x!==v);$("st").textContent=sm.length?"Dans le même genre":"Autres lives";$("same").innerHTML=(sm.length?sm:V.filter(x=>x!==v).slice(0,3)).map(card).join("")};
 const showGenre=x=>{$("ghead").style.cssText=`background:${x[2]};color:${x[3]}`;$("ghead").innerHTML=`<div class="w"><div class="txt"><h1>${x[1]}</h1><p>${x[4]}</p></div>${ic(x[0])}</div>`;$("glist").innerHTML=V.filter(v=>v[4]===x[0]).map(card).join("")||"<p>Le premier live de ce genre arrive bientôt.</p>";const gd=up.filter(d=>d[4].split(" ").includes(x[0]));$("gd").innerHTML=gd.length?`<h2 style="margin-bottom:20px">Prochaines dates</h2>${dates(gd)}`:"";$("gnav").innerHTML=G.filter(y=>y!==x).map(y=>chip(y[0])).join("")};
 const route=(e)=>{const h=location.hash.slice(1),v=V.find(x=>x[0]===h),x=g(h);let s=v?"video":x?"genre":["genres","lives","agenda","infos"].includes(h)?h:"accueil";
  if(v)showVideo(v);if(x)showGenre(x);
