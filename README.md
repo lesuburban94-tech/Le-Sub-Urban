@@ -1,6 +1,6 @@
 # Le Sub Urban
 
-Site des concerts filmés au Sub, à Vitry-sur-Seine. Maquette en préparation, pas encore un site officiel de la Ville.
+Site des concerts filmés au Sub, à Vitry-sur-Seine. Site non officiel. Site officiel de la salle : https://sub.vitry94.fr
 
 - `index.html` : tout le site (aucune installation, il suffit de l'ouvrir dans un navigateur)
 - `visuels/` : logos, bannière YouTube (2048 × 1152) et photo de profil (800 × 800)
