@@ -157,6 +157,7 @@ const F="https://sub.vitry94.fr/sub-event/",D=[
 /* ====== FIN ====== */
 
 const $=i=>document.getElementById(i),g=s=>G.find(x=>x[0]===s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const yt=v=>v[1]?`<a class="fi" href="https://www.youtube.com/watch?v=${encodeURIComponent(v[1])}">Voir sur YouTube<span class="vh"> : ${esc(v[2])}, ${esc(v[3])}</span></a>`:"";
 const day=s=>new Date(s+"T12:00"),fmt=(s,o)=>day(s).toLocaleDateString("fr-FR",o),P="#24061f",W="#fff";
 // dessins d'instruments, repère 200 x 200
 const I={
@@ -192,13 +193,13 @@ $("tiles").innerHTML=G.map(x=>`<a class="tile" href="#${x[0]}" style="background
 $("fg").insertAdjacentHTML("beforeend",G.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join(""));
 $("yt").innerHTML=CHAINE?`<a class="btn alt" href="${esc(CHAINE)}">S'abonner sur YouTube</a>`:"Chaîne YouTube : ouverture prochaine";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(card).join("");$("none").hidden=l.length>0||!V.length;if(!V.length)$("all").innerHTML="<p>Les premiers lives arrivent bientôt.</p>"};document.querySelector(".tools").hidden=!V.length;
+const filter=()=>{const l=V.filter(v=>norm(v[2]+" "+v[3]).includes(norm($("q").value.trim()))&&(!$("fg").value||v[4]===$("fg").value)&&(!$("ff").value||v[5]===$("ff").value));$("all").innerHTML=l.map(v=>`<div>${card(v)}${yt(v)}</div>`).join("");$("none").hidden=l.length>0||!V.length;if(!V.length)$("all").innerHTML="<p>Les premiers lives arrivent bientôt.</p>"};document.querySelector(".tools").hidden=!V.length;
 ["q","fg","ff"].forEach(i=>$(i).addEventListener("input",filter));filter();
 
 const showVideo=v=>{const u="https://www.youtube.com/watch?v="+encodeURIComponent(v[1]);
  $("screen").innerHTML=pic(v,1)+(!v[1]?`<span class="btn" style="cursor:default">Vidéo bientôt en ligne</span>`:EMBED?`<button class="btn" id="play">Lancer la vidéo</button>`:`<a class="btn" href="${u}">Regarder sur YouTube</a>`);
  $("play")?.addEventListener("click",()=>{$("screen").innerHTML=`<iframe title="${esc(v[3])}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[1])}?autoplay=1"></iframe>`});
- $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${/live au sub/i.test(v[3])?esc(v[3]):esc(v[3])+", live au Sub"}</p>${v[4]?chip(v[4]):""}</div><dl>${v[7]?`<dt>Concert</dt><dd>${dt(v[7])}</dd>`:""}<dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
+ $("about").innerHTML=`<div><h1>${esc(v[2])}</h1><p style="font-size:21px;margin:10px 0 18px">${/live au sub/i.test(v[3])?esc(v[3]):esc(v[3])+", live au Sub"}</p><div class="row">${v[4]?chip(v[4]):""}${yt(v)}</div></div><dl>${v[7]?`<dt>Concert</dt><dd>${dt(v[7])}</dd>`:""}<dt>Format</dt><dd>${v[5]}</dd><dt>Durée</dt><dd>${v[6]}</dd></dl>`;
  const sm=V.filter(x=>v[4]&&x[4]===v[4]&&x!==v);$("st").textContent=sm.length?"Dans le même genre":"Autres lives";$("same").innerHTML=(sm.length?sm:V.filter(x=>x!==v).slice(0,3)).map(card).join("")};
 const showGenre=x=>{$("ghead").style.cssText=`background:${x[2]};color:${x[3]}`;$("ghead").innerHTML=`<div class="w"><div class="txt"><h1>${x[1]}</h1><p>${x[4]}</p></div>${ic(x[0])}</div>`;$("glist").innerHTML=V.filter(v=>v[4]===x[0]).map(card).join("")||"<p>Le premier live de ce genre arrive bientôt.</p>";const gd=up.filter(d=>d[4].split(" ").includes(x[0]));$("gd").innerHTML=gd.length?`<h2 style="margin-bottom:20px">Prochaines dates</h2>${dates(gd)}`:"";$("gnav").innerHTML=G.filter(y=>y!==x).map(y=>chip(y[0])).join("")};
 const route=(e)=>{const h=location.hash.slice(1),v=V.find(x=>x[0]===h),x=g(h);let s=v?"video":x?"genre":["genres","lives","agenda","infos"].includes(h)?h:"accueil";
