@@ -29,7 +29,7 @@ header .hy{min-height:44px;padding:6px 18px}header nav{margin-left:auto}
 .vband{background:var(--hero);padding:18px 0 22px}.vband .sub{display:block;width:min(320px,72vw);margin:auto}
 .mid{cursor:pointer;outline:none}.mid:focus-visible circle{stroke:#7d3a6e;stroke-width:8}
 .ring.on circle{fill:#24061f}.ring.on text{fill:#fff}
-@media(max-width:780px){header .w{padding-bottom:4px;gap:4px 8px}header .hy{padding:6px 12px;font-size:14px}header .logo svg{width:128px}header nav{order:3;width:100%;margin-left:-10px}}
+@media(max-width:780px){header .w{padding-bottom:4px;gap:4px 8px}header .hy{padding:6px 12px;font-size:14px}header .logo{width:clamp(96px,30vw,128px)}header .hy{padding:6px clamp(8px,2.6vw,12px);font-size:clamp(12.5px,3.6vw,14px);white-space:nowrap}header .w{display:grid;grid-template-columns:minmax(72px,1fr) auto auto;align-items:center}header .logo{width:100%;max-width:128px}header nav{grid-row:2;grid-column:1/-1;margin-left:-10px}header .w>.off{grid-column:2}header nav{order:3;width:100%;margin-left:-10px}}
 nav{display:flex;margin-inline:-10px}nav a{padding:10px;min-height:44px;text-decoration:none;font-weight:600}
 nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--plum)}
 </style>
