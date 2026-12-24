@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lesuburban94-tech.github.io/Le-Sub-Urban/sitemap.xml
