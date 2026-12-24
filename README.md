@@ -21,3 +21,8 @@ Un modèle de ligne est donné au-dessus de chaque liste. Tant qu'une liste est 
 ## Couleurs
 
 Blanc `#FFFFFF`, prune `#24061F`, mauve clair `#EAD9E6`, mauve moyen `#C9AAC3`.
+
+## Référencement
+
+- Données structurées (JSON-LD) : après avoir changé les listes V ou D, lancer `python3 outils/jsonld.py`. Pour une nouvelle vidéo, ajouter sa date de mise en ligne et sa description dans `outils/donnees-videos.json`.
+- `sitemap.xml` et `robots.txt` à la racine, `404.html` pour les adresses inconnues.
